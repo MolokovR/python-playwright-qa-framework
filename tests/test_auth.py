@@ -14,22 +14,19 @@ def test_successful_login(page: Page):
 
 
 @pytest.mark.regression
-def test_locked_out_user_login(page: Page):
+@pytest.mark.parametrize(
+    "username, password, expected_error",
+    [
+        ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out"),
+        ("", "secret_sauce", "Username is required"),
+        ("standard_user", "", "Password is required"),
+        ("wrong_user", "wrong_pass", "Username and password do not match"),
+    ],
+)
+def test_invalid_login(page: Page, username: str, password: str, expected_error: str):
     login_page = LoginPage(page)
     login_page.open()
-    login_page.login("locked_out_user", "secret_sauce")
+    login_page.login(username, password)
 
     expect(login_page.error_message).to_be_visible()
-    expect(login_page.error_message).to_contain_text(
-        "Sorry, this user has been locked out"
-    )
-
-
-@pytest.mark.regression
-def test_empty_username_login(page: Page):
-    login_page = LoginPage(page)
-    login_page.open()
-    login_page.login("", "")
-
-    expect(login_page.error_message).to_be_visible()
-    expect(login_page.error_message).to_contain_text("Username is required")
+    expect(login_page.error_message).to_contain_text(expected_error)
