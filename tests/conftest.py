@@ -4,6 +4,13 @@ from pages.login_page import LoginPage
 
 
 @pytest.fixture
+def api_context(playwright):
+    context = playwright.request.new_context(base_url="https://reqres.in")
+    yield (context)
+    context.dispose()
+
+
+@pytest.fixture
 def authorized_page(page: Page):
     login_page = LoginPage(page)
     login_page.open()
