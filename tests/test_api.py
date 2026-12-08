@@ -30,3 +30,10 @@ def test_update_user(api_context):
 def test_delete_user(api_context):
     response = api_context.delete("/api/users/2")
     assert response.status == 204
+
+
+@pytest.mark.api
+def test_get_user_not_found(api_context):
+    response = api_context.get("/api/users/23")
+    assert response.status == 404
+    assert response.json() == {}

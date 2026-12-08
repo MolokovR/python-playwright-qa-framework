@@ -8,6 +8,10 @@ class InventoryPage:
             "[data-test='add-to-cart-sauce-labs-backpack']"
         )
         self.cart_badge = page.locator("[data-test='shopping-cart-badge']")
+        self.cart_link = page.locator("[data-test='shopping-cart-link']")
 
     def add_backpack_to_cart(self):
         self.add_backpack_button.click()
+
+    def open_cart(self):
+        self.cart_link.click()
